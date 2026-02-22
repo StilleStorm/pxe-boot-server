@@ -45,6 +45,15 @@ The script auto-detects the ISO structure and configures boot parameters accordi
 - Ethernet port + cable to the target laptop
 - `.iso` file in the same directory as the script
 
+The script automatically installs the following packages if missing:
+- `dnsmasq` - DHCP and TFTP server
+- `nfs-kernel-server` - NFS server to export the ISO filesystem
+- `grub-efi-amd64-signed` - GRUB bootloader for UEFI PXE
+- `pxelinux` - PXE bootloader for legacy BIOS
+- `syslinux-common` - additional BIOS boot modules
+
+It also uses standard tools that are typically pre-installed: `iptables`, `nmcli`, `ufw`, `ip`.
+
 **Target laptop:**
 - Ethernet port
 - UEFI or BIOS PXE boot support
